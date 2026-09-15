@@ -48,10 +48,11 @@ app.*.map.json
 /android/app/release
 
 
-# custom
+# Local tooling and generated project artifacts
 .venv/
-.github/
-/files.zip
+/graphify-out/
+*.zip
 /chat_history.md
 /full_chat_history.md
-
+/output.stderr
+testing.txt
