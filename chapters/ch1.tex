@@ -1,0 +1,50 @@
+% ===================== CHAPTER 1 : INTRODUCTION =====================
+\chapter{INTRODUCTION}
+
+\section{Project Overview}
+
+Notelook is an offline-first academic notes and document management application developed exclusively for the Android platform using the Flutter framework. The application is designed to address the growing need among students for a reliable, private, and fast tool to organize their academic materials without depending on cloud services or internet connectivity.
+
+In the current academic landscape, students accumulate a large volume of digital documents including lecture notes, syllabi, reading materials, assignments, and personal study notes. Managing these resources across multiple platforms and cloud services introduces complexity, privacy concerns, and dependency on network availability. Notelook solves this problem by providing a single, self-contained application that stores all data locally on the device using the Isar embedded database.
+
+The application provides two primary organizational structures. The first is a personal notes system where students can create folders, write and edit notes in Markdown format, and import external documents. The second is an institutional repository that mirrors the academic hierarchy of departments, courses, and course documents, enabling students to organize materials by their academic structure.
+
+Notelook renders PDF documents natively within the application using a pure-Dart PDF viewer, while other file formats such as PowerPoint presentations are opened through external Android applications via OS-level intents. The user interface follows Google's Material 3 design guidelines with a custom color scheme anchored by a deep blue primary color, ensuring a modern and consistent visual experience.
+
+\section{Objectives}
+
+The primary objectives of the Notelook project are:
+
+\begin{enumerate}[label=\arabic*.]
+\item To develop a fully offline academic document management application that requires no internet connection, user authentication, or cloud infrastructure to function.
+
+\item To provide an intuitive organizational system that supports folders, notes, tags, and hierarchical academic structures (departments, courses, and course documents).
+
+\item To enable native in-app PDF viewing using pure-Dart rendering, eliminating the need for external PDF viewer applications for the most common academic document format.
+
+\item To support Markdown-based note creation and editing, allowing students to write formatted notes with headings, lists, code blocks, and other structured content.
+
+\item To implement document importing functionality that allows students to bring external files (PDF, PPTX, DOCX, and others) into their organized academic library.
+
+\item To maintain a minimal application footprint by using only vector assets, system fonts, and split-per-ABI builds, ensuring the application installs and runs efficiently on a wide range of Android devices.
+
+\item To guarantee complete data privacy by ensuring that no user data leaves the device --- no analytics, no telemetry, and no network calls of any kind.
+\end{enumerate}
+
+\section{Scope of the Project}
+
+The scope of Notelook is defined by its Phase 1 design, which is entirely offline. The application covers the following functional areas:
+
+\begin{itemize}
+\item \textbf{Personal Notes Management:} Creating, editing, and organizing notes within user-defined folders. Notes support Markdown formatting and can be tagged for quick retrieval. Each note tracks metadata including word count, file size, creation date, and modification date.
+
+\item \textbf{Document Importing:} Importing external documents (PDF, PPTX, DOCX, and other formats) into the application's managed storage. Imported files are tracked as note entries with an ``import'' type designation.
+
+\item \textbf{Institutional Repository:} A read-oriented organizational structure that mirrors academic departments and courses. Course documents are categorized by type (Syllabus, Lecture, Reading, Assignment) and include metadata such as author, publication date, page count, and file size.
+
+\item \textbf{In-App PDF Viewing:} Native rendering of PDF documents using the Syncfusion Flutter PDF Viewer, providing a seamless reading experience without leaving the application.
+
+\item \textbf{External File Handling:} For non-PDF file types, the application delegates to the Android OS intent system to open files in appropriate external applications, with graceful error handling when no suitable application is installed.
+\end{itemize}
+
+The project explicitly excludes cloud synchronization, multi-device sync, user authentication, social features, and any form of network communication. These features are reserved for potential future phases of development.

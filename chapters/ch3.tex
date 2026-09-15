@@ -1,0 +1,96 @@
+% ===================== CHAPTER 3 : REQUIREMENT ANALYSIS =====================
+\chapter{REQUIREMENT ANALYSIS}
+
+\section{Existing System}
+
+Currently, students rely on a combination of general-purpose tools to manage their academic documents and notes:
+
+\begin{itemize}
+\item \textbf{Cloud-Based Note Apps (Google Keep, Notion, Evernote):} These tools offer rich features but require constant internet connectivity for synchronization and full functionality. Free tiers are often limited in storage, and premium plans add recurring costs. They also raise privacy concerns as all data is stored on third-party servers.
+
+\item \textbf{File Manager Applications:} Students use the default Android file manager or third-party file explorers to organize downloaded documents. These tools provide basic file operations but lack any understanding of academic context --- there is no concept of courses, departments, or document types.
+
+\item \textbf{Messaging Platforms (WhatsApp, Telegram):} A significant portion of academic material sharing happens through messaging groups. Documents shared this way are difficult to organize, frequently get buried in chat history, and are lost when chats are cleared or phones are changed.
+
+\item \textbf{Google Drive / OneDrive:} Cloud storage services require internet for access, consume significant storage quotas, and mix academic files with personal files without academic-specific organizational features.
+\end{itemize}
+
+\textbf{Limitations of the Existing System:}
+\begin{enumerate}[label=\arabic*.]
+\item Dependency on internet connectivity for core functionality.
+\item No unified platform that combines note-taking with document management.
+\item Lack of academic-specific organizational structures.
+\item Privacy concerns with cloud-stored data.
+\item Subscription costs for premium features.
+\item Document fragmentation across multiple platforms.
+\end{enumerate}
+
+\section{Proposed System}
+
+Notelook addresses the limitations of existing systems by providing a unified, offline-first academic document management application with the following characteristics:
+
+\begin{itemize}
+\item \textbf{Completely Offline Operation:} All features work without internet. Data is stored locally using the Isar embedded database, ensuring instant access regardless of connectivity.
+
+\item \textbf{Unified Notes and Documents:} A single application that handles both personal note creation (with Markdown support) and external document management (PDF viewing, file importing).
+
+\item \textbf{Academic-Aware Organization:} Purpose-built organizational structures including departments, courses, course documents with type classification (Syllabus, Lecture, Reading, Assignment), and personal folders with tagging support.
+
+\item \textbf{Native PDF Rendering:} In-app PDF viewing using a pure-Dart renderer eliminates the need to switch to external applications for the most common academic document format.
+
+\item \textbf{Zero Cost, Zero Data Collection:} Completely free with no advertisements, subscriptions, or data collection of any kind.
+
+\item \textbf{Minimal Resource Usage:} Vector-only assets, system fonts, and optimized APK builds ensure the application runs efficiently on low-end devices.
+\end{itemize}
+
+\section{Feasibility Study}
+
+\subsection{Economical Feasibility}
+
+The project is economically feasible due to the following factors:
+
+\begin{itemize}
+\item \textbf{Development Cost:} The application is developed using Flutter, an open-source framework by Google, with no licensing costs. All libraries used (Riverpod, Isar, go\_router, file\_picker, flutter\_markdown) are open-source and free.
+
+\item \textbf{Infrastructure Cost:} Since the application is entirely offline, there are no server hosting costs, database service fees, or bandwidth charges. This eliminates ongoing operational expenses.
+
+\item \textbf{Distribution Cost:} The application can be distributed via the Google Play Store (one-time developer fee of \$25) or through direct APK distribution at no cost.
+
+\item \textbf{Maintenance Cost:} With no backend infrastructure, maintenance is limited to application updates and bug fixes, which can be handled by a single developer.
+\end{itemize}
+
+The total cost of development and distribution is minimal, making the project highly economically feasible.
+
+\subsection{Technical Feasibility}
+
+The project is technically feasible based on the maturity and stability of the chosen technology stack:
+
+\begin{itemize}
+\item \textbf{Flutter 3.x:} A mature cross-platform framework with extensive Android support, a rich widget library, and strong community backing.
+
+\item \textbf{Isar Database:} A high-performance embedded NoSQL database designed specifically for Flutter, capable of handling the data volumes expected in an academic note-taking application.
+
+\item \textbf{Syncfusion Flutter PDF Viewer:} A pure-Dart PDF rendering library that provides reliable in-app PDF viewing without native platform dependencies.
+
+\item \textbf{Android Intent System:} The open\_filex and url\_launcher packages provide well-tested interfaces to Android's intent system for opening external file types.
+
+\item \textbf{Development Environment:} Android Studio and VS Code provide comprehensive IDE support for Flutter development, including hot reload, debugging, and profiling tools.
+\end{itemize}
+
+All technologies used are production-ready and well-documented, confirming technical feasibility.
+
+\subsection{Behavioral Feasibility}
+
+The project is behaviorally feasible because:
+
+\begin{itemize}
+\item \textbf{Familiar Paradigm:} The application follows standard Android UI patterns and Material Design guidelines that users are already familiar with. No special training is required.
+
+\item \textbf{Low Learning Curve:} The organizational hierarchy (folders, notes, departments, courses) mirrors structures students already use in their academic life, making the application intuitive.
+
+\item \textbf{No Behavioral Change Required:} Students already manage documents and take notes digitally. Notelook consolidates these existing behaviors into a single tool rather than introducing new workflows.
+
+\item \textbf{Immediate Value:} The application provides immediate utility from first launch --- users can create their first note or import their first document within seconds of installation.
+
+\item \textbf{No Dependency on Others:} Unlike collaborative tools, Notelook does not require other students or instructors to adopt the platform. A single student can derive full value independently.
+\end{itemize}

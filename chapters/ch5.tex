@@ -1,0 +1,204 @@
+% ===================== CHAPTER 5 : SYSTEM DESIGN =====================
+\chapter{SYSTEM DESIGN}
+
+\section{Module Description}
+
+Notelook is organized into the following functional modules:
+
+\textbf{1. Dashboard Module}\\
+The entry point of the application. Displays an overview of the user's academic library including recent notes, folder summaries, and quick-access navigation to the personal notes section and the institutional repository.
+
+\textbf{2. Folder Management Module}\\
+Handles creation, listing, and deletion of user-defined folders. Each folder maintains metadata including name, creation date, and a computed item count. Folders serve as the primary organizational unit for personal notes.
+
+\textbf{3. Note Editor Module}\\
+Provides Markdown-based note creation and editing. Supports rich text features including headings, bold/italic, lists, code blocks, and links. Automatically computes and stores word count and file size. Notes are assigned a status (Draft, Final, or Import) and can be tagged with multiple labels.
+
+\textbf{4. Document Import Module}\\
+Enables importing of external files into the application's managed storage. Uses the Android file picker to select files, copies them to the application's private directory, and creates a corresponding note entry with ``import'' type.
+
+\textbf{5. PDF Viewer Module}\\
+Renders PDF documents natively within the application using the Syncfusion Flutter PDF Viewer. Provides standard reading controls including zoom, page navigation, and scroll.
+
+\textbf{6. External File Handler Module}\\
+Manages the opening of non-PDF file types by delegating to appropriate external Android applications via the open\_filex package. Includes fallback logic: when no suitable application is found, displays a bottom sheet with an option to invoke the Android chooser intent via url\_launcher.
+
+\textbf{7. Institutional Repository Module}\\
+Provides a hierarchical browsing interface for academic content organized by departments and courses. Course documents are categorized by type and include rich metadata (author, publication date, page count, file size, new indicator).
+
+\section{Data Design}
+
+The application uses the Isar embedded NoSQL database with the following collections:
+
+\textbf{Folder Collection:}
+\begin{center}
+\begin{tabular}{|p{3cm}|p{3cm}|p{6cm}|}
+\hline
+\textbf{Field} & \textbf{Type} & \textbf{Description} \\
+\hline
+id & int (auto) & Primary key \\
+\hline
+name & String & Folder name \\
+\hline
+createdAt & DateTime & Creation timestamp \\
+\hline
+itemCount & int & Number of notes in folder \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Note Collection:}
+\begin{center}
+\begin{tabular}{|p{3cm}|p{3cm}|p{6cm}|}
+\hline
+\textbf{Field} & \textbf{Type} & \textbf{Description} \\
+\hline
+id & int (auto) & Primary key \\
+\hline
+title & String & Note title \\
+\hline
+body & String & Markdown content \\
+\hline
+folderId & int & Parent folder reference \\
+\hline
+tags & List<String> & Categorization labels \\
+\hline
+status & Enum & DRAFT, FINAL, or IMPORT \\
+\hline
+type & Enum & note or import \\
+\hline
+createdAt & DateTime & Creation timestamp \\
+\hline
+updatedAt & DateTime & Last modification time \\
+\hline
+wordCount & int & Computed word count \\
+\hline
+sizeKb & double & File size in kilobytes \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Department Collection:}
+\begin{center}
+\begin{tabular}{|p{3cm}|p{3cm}|p{6cm}|}
+\hline
+\textbf{Field} & \textbf{Type} & \textbf{Description} \\
+\hline
+id & int (auto) & Primary key \\
+\hline
+name & String & Department name \\
+\hline
+courseCount & int & Number of courses \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Course Collection:}
+\begin{center}
+\begin{tabular}{|p{3cm}|p{3cm}|p{6cm}|}
+\hline
+\textbf{Field} & \textbf{Type} & \textbf{Description} \\
+\hline
+id & int (auto) & Primary key \\
+\hline
+name & String & Course name \\
+\hline
+departmentId & int & Parent department reference \\
+\hline
+documentCount & int & Number of documents \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{CourseDocument Collection:}
+\begin{center}
+\begin{tabular}{|p{3cm}|p{3cm}|p{6cm}|}
+\hline
+\textbf{Field} & \textbf{Type} & \textbf{Description} \\
+\hline
+id & int (auto) & Primary key \\
+\hline
+title & String & Document title \\
+\hline
+courseId & int & Parent course reference \\
+\hline
+author & String & Document author \\
+\hline
+type & Enum & SYLLABUS, LECTURE, READING, ASSIGNMENT \\
+\hline
+publishedAt & DateTime & Publication date \\
+\hline
+pages & int & Page count \\
+\hline
+sizeMb & double & File size in megabytes \\
+\hline
+isNew & bool & Unviewed indicator \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Procedural Design}
+
+\subsection{Use Case Design}
+
+The primary use cases of the Notelook application are:
+
+\begin{enumerate}[label=\textbf{UC-\arabic*:}]
+\item \textbf{Create Folder:} User creates a new folder to organize notes. System validates the folder name and persists it to the Isar database.
+\item \textbf{Create Note:} User creates a new note within a folder, enters title and Markdown body. System computes word count and size, saves with Draft status.
+\item \textbf{Edit Note:} User modifies an existing note. System updates the body, recomputes metadata, and updates the modification timestamp.
+\item \textbf{Import Document:} User selects a file via the file picker. System copies the file to app storage and creates an import-type note entry.
+\item \textbf{View PDF:} User opens a PDF document. System renders it in-app using the Syncfusion PDF Viewer.
+\item \textbf{Open External File:} User opens a non-PDF file. System delegates to an external app via Android intent. If no app is found, system shows fallback bottom sheet.
+\item \textbf{Browse Repository:} User navigates departments, selects a course, and browses course documents by type.
+\end{enumerate}
+
+\subsection{Activity Diagram}
+
+\textbf{Activity: Import and View Document}
+
+\begin{enumerate}
+\item User opens the New Entry sheet from the dashboard.
+\item User selects ``Import Document'' option.
+\item System launches the Android file picker.
+\item User selects a file from device storage.
+\item System copies the file to application storage.
+\item System creates a Note entry with type=import and status=IMPORT.
+\item System navigates to the folder detail view.
+\item User taps on the imported document.
+\item System checks file type:
+  \begin{itemize}
+  \item If PDF: System opens the Document Viewer Screen with in-app rendering.
+  \item If other: System invokes open\_filex to launch an external application.
+    \begin{itemize}
+    \item If no app found: System displays error bottom sheet with ``Open with...'' option.
+    \item User taps ``Open with...'': System invokes url\_launcher with Android chooser.
+    \end{itemize}
+  \end{itemize}
+\end{enumerate}
+
+\section{User Interface Design}
+
+The user interface follows Google's Material 3 design system with a custom color scheme:
+
+\begin{itemize}
+\item \textbf{Primary Color:} \#1A3DA8 (Deep Blue)
+\item \textbf{Background:} \#F2F3F7 (Light Gray)
+\item \textbf{Surface:} \#FFFFFF (White)
+\item \textbf{Text Primary:} \#111827 (Near Black)
+\item \textbf{Text Secondary:} \#6B7280 (Medium Gray)
+\end{itemize}
+
+\textbf{Key Screens:}
+
+\begin{enumerate}
+\item \textbf{Dashboard (/ route):} Grid/list view of folders with FAB for new entries.
+\item \textbf{Folder Detail (/folder/:id):} List of notes within a folder with status indicators.
+\item \textbf{Note Reader (/folder/:folderId/note/:noteId):} Markdown-rendered note view.
+\item \textbf{New Entry Sheet (/new-entry):} Modal bottom sheet for creating notes or importing files.
+\item \textbf{Repository (/repository):} Department listing with course counts.
+\item \textbf{Course Detail (/repository/course/:id):} Document listing with type filters.
+\item \textbf{Document Viewer (/repository/course/:courseId/doc/:docId):} Full-screen PDF viewer.
+\end{enumerate}
+
+The application uses system fonts exclusively (no custom fonts bundled) and vector-only assets to minimize APK size.

@@ -1,0 +1,125 @@
+% ===================== APPENDIX =====================
+\chapter{APPENDIX}
+
+\section{Sample Code}
+
+\textbf{Isar Database Model --- Note Collection:}
+
+\begin{lstlisting}[language=Java, caption={Note model definition (note.dart)}]
+import 'package:isar/isar.dart';
+
+part 'note.g.dart';
+
+@Collection()
+class Note {
+  Id id = Isar.autoIncrement;
+
+  late String title;
+  late String body;
+  late int folderId;
+
+  List<String> tags = [];
+
+  @Enumerated(EnumType.name)
+  NoteStatus status = NoteStatus.DRAFT;
+
+  @Enumerated(EnumType.name)
+  NoteType type = NoteType.note;
+
+  late DateTime createdAt;
+  late DateTime updatedAt;
+  late int wordCount;
+  late double sizeKb;
+}
+
+enum NoteStatus { DRAFT, FINAL, IMPORT }
+enum NoteType { note, import_ }
+\end{lstlisting}
+
+\textbf{Riverpod Provider --- Folder List:}
+
+\begin{lstlisting}[language=Java, caption={Folder list provider}]
+final folderListProvider =
+    AsyncNotifierProvider<FolderListNotifier,
+    List<Folder>>(() {
+  return FolderListNotifier();
+});
+
+class FolderListNotifier
+    extends AsyncNotifier<List<Folder>> {
+  @override
+  Future<List<Folder>> build() async {
+    final isar = ref.read(isarProvider);
+    return isar.folders
+        .where()
+        .sortByCreatedAtDesc()
+        .findAll();
+  }
+
+  Future<void> createFolder(String name) async {
+    final isar = ref.read(isarProvider);
+    final folder = Folder()
+      ..name = name
+      ..createdAt = DateTime.now()
+      ..itemCount = 0;
+    await isar.writeTxn(() =>
+        isar.folders.put(folder));
+    ref.invalidateSelf();
+  }
+}
+\end{lstlisting}
+
+\textbf{go\_router Configuration:}
+
+\begin{lstlisting}[language=Java, caption={Router configuration}]
+final router = GoRouter(
+  routes: [
+    GoRoute(
+      path: '/',
+      builder: (context, state) =>
+          const LocalArchiveDashboard(),
+    ),
+    GoRoute(
+      path: '/folder/:id',
+      builder: (context, state) =>
+          FolderDetailScreen(
+        id: state.pathParameters['id']!,
+      ),
+    ),
+    GoRoute(
+      path: '/folder/:folderId/note/:noteId',
+      builder: (context, state) =>
+          NoteReaderScreen(
+        folderId:
+            state.pathParameters['folderId']!,
+        noteId:
+            state.pathParameters['noteId']!,
+      ),
+    ),
+    GoRoute(
+      path: '/repository',
+      builder: (context, state) =>
+          const InstitutionalRepositoryScreen(),
+    ),
+  ],
+);
+\end{lstlisting}
+
+\section{Screenshots}
+
+\textit{(Screenshots of the application screens to be inserted here.)}
+
+\begin{enumerate}
+\item Dashboard Screen --- showing folder listing and summary statistics.
+\item Folder Detail Screen --- displaying notes within a folder.
+\item Note Editor Screen --- Markdown editing interface.
+\item Note Reader Screen --- rendered Markdown view.
+\item New Entry Sheet --- modal bottom sheet for creating entries.
+\item PDF Viewer Screen --- in-app PDF rendering.
+\item Institutional Repository Screen --- department listing.
+\item Course Detail Screen --- document listing with type categorization.
+\end{enumerate}
+
+\section{Git Logs}
+
+\textit{(Git commit history to be inserted here. Run \texttt{git log --oneline -n 30} to generate.)}

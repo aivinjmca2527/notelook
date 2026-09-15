@@ -1,0 +1,115 @@
+% ===================== CHAPTER 4 : SYSTEM SPECIFICATION =====================
+\chapter{SYSTEM SPECIFICATION}
+
+\section{Software and Hardware Requirements}
+
+\textbf{Software Requirements:}
+
+\begin{center}
+\begin{tabular}{|p{4cm}|p{8cm}|}
+\hline
+\textbf{Component} & \textbf{Specification} \\
+\hline
+Operating System & Android 5.0 (API 21) or higher \\
+\hline
+Framework & Flutter 3.x (Dart SDK) \\
+\hline
+IDE & Android Studio / VS Code \\
+\hline
+Database & Isar (Embedded NoSQL) \\
+\hline
+State Management & Riverpod \\
+\hline
+Navigation & go\_router \\
+\hline
+PDF Rendering & Syncfusion Flutter PDF Viewer \\
+\hline
+Version Control & Git \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+\textbf{Hardware Requirements (Development):}
+
+\begin{center}
+\begin{tabular}{|p{4cm}|p{8cm}|}
+\hline
+\textbf{Component} & \textbf{Specification} \\
+\hline
+Processor & Intel Core i5 or equivalent \\
+\hline
+RAM & 8 GB minimum, 16 GB recommended \\
+\hline
+Storage & 20 GB free disk space \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+\textbf{Hardware Requirements (Deployment):}
+
+\begin{center}
+\begin{tabular}{|p{4cm}|p{8cm}|}
+\hline
+\textbf{Component} & \textbf{Specification} \\
+\hline
+Device & Any Android smartphone or tablet \\
+\hline
+Android Version & 5.0 (Lollipop) or higher \\
+\hline
+RAM & 2 GB minimum \\
+\hline
+Storage & 50 MB + user data \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Functional Specifications}
+
+The application provides the following functional capabilities:
+
+\begin{enumerate}[label=\textbf{FS-\arabic*:}]
+\item \textbf{Dashboard View:} Summary dashboard with recent notes, folder counts, and quick navigation.
+\item \textbf{Folder Management:} Create, rename, and delete folders with item counts and timestamps.
+\item \textbf{Note Creation/Editing:} Markdown-based notes with automatic word count and size tracking.
+\item \textbf{Note Tagging:} Multiple tags per note for cross-folder categorization.
+\item \textbf{Note Status:} Draft, Final, or Import lifecycle stages.
+\item \textbf{Document Importing:} Import PDF, PPTX, DOCX via Android file picker.
+\item \textbf{In-App PDF Viewing:} Native pure-Dart PDF rendering.
+\item \textbf{External File Opening:} Non-PDF files opened via Android intents.
+\item \textbf{Fallback Handling:} User-friendly error with Android chooser when no app is found.
+\item \textbf{Department/Course Browsing:} Hierarchical academic structure navigation.
+\item \textbf{Course Documents:} Categorized by type (Syllabus, Lecture, Reading, Assignment) with metadata.
+\item \textbf{New Document Indicator:} Visual indicator for unviewed documents.
+\end{enumerate}
+
+\section{Tools and Platforms Used}
+
+\begin{center}
+\begin{tabular}{|p{4cm}|p{4cm}|p{3.5cm}|}
+\hline
+\textbf{Tool/Platform} & \textbf{Purpose} & \textbf{Version} \\
+\hline
+Flutter & UI Framework & 3.x \\
+\hline
+Dart & Programming Language & 3.x \\
+\hline
+Riverpod & State Management & Latest stable \\
+\hline
+Isar & Local Database & Latest stable \\
+\hline
+go\_router & Navigation & Latest stable \\
+\hline
+file\_picker & File Selection & Latest stable \\
+\hline
+flutter\_markdown & Markdown Rendering & Latest stable \\
+\hline
+syncfusion\_flutter\_pdfviewer & PDF Rendering & Latest stable \\
+\hline
+open\_filex & External App Intent & Latest stable \\
+\hline
+url\_launcher & Fallback Links & Latest stable \\
+\hline
+\end{tabular}
+\end{center}

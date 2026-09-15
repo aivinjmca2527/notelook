@@ -1,0 +1,102 @@
+% ===================== CHAPTER 7 : SYSTEM IMPLEMENTATION =====================
+\chapter{SYSTEM IMPLEMENTATION}
+
+\section{Implementation Overview}
+
+The implementation of Notelook followed an iterative development approach using the Flutter framework. Development was carried out in Android Studio with Flutter 3.x and Dart 3.x. The application was built targeting Android devices with a minimum SDK version of 21 (Android 5.0 Lollipop).
+
+The implementation was structured around the application's routing architecture using go\_router, with each route corresponding to a distinct screen. State management was handled uniformly through Riverpod providers, ensuring a consistent and testable data flow throughout the application. The Isar database was initialized at application startup and shared across all providers via dependency injection.
+
+Key implementation decisions included:
+\begin{itemize}
+\item Using \texttt{AsyncNotifierProvider} for asynchronous data operations (database queries, file I/O).
+\item Using \texttt{NotifierProvider} for synchronous state management (UI state, filters).
+\item Using \texttt{StateProvider} for simple state values (search queries, selected tabs).
+\item Splitting APK builds per ABI (\texttt{--split-per-abi}) to minimize download size.
+\item Enabling code minification (\texttt{minifyEnabled true}) and resource shrinking (\texttt{shrinkResources true}) for release builds.
+\end{itemize}
+
+\section{Implementation Procedure}
+
+The implementation was carried out in the following phases:
+
+\textbf{Phase 1 --- Core Infrastructure:}
+\begin{itemize}
+\item Project initialization with Flutter CLI.
+\item Dependency configuration in \texttt{pubspec.yaml}.
+\item Isar database schema definition and code generation.
+\item go\_router route configuration for all application screens.
+\item Riverpod provider architecture setup.
+\end{itemize}
+
+\textbf{Phase 2 --- Personal Notes System:}
+\begin{itemize}
+\item Dashboard screen with folder listing and summary statistics.
+\item Folder creation, editing, and deletion functionality.
+\item Note editor with Markdown input and preview.
+\item Note metadata computation (word count, file size, timestamps).
+\item Tag management and note status transitions.
+\end{itemize}
+
+\textbf{Phase 3 --- Document Management:}
+\begin{itemize}
+\item File picker integration for document importing.
+\item File copy logic to application private storage.
+\item PDF viewer integration using Syncfusion Flutter PDF Viewer.
+\item External file opening via open\_filex with fallback handling.
+\item Error handling bottom sheet for missing external applications.
+\end{itemize}
+
+\textbf{Phase 4 --- Institutional Repository:}
+\begin{itemize}
+\item Department listing screen with course counts.
+\item Course detail screen with document listing.
+\item Course document categorization by type.
+\item New document indicator logic.
+\item Document viewer screen for repository PDFs.
+\end{itemize}
+
+\textbf{Phase 5 --- Polish and Optimization:}
+\begin{itemize}
+\item Material 3 theme implementation with custom ColorScheme.
+\item UI refinement and responsive layout adjustments.
+\item APK optimization (split-per-ABI, minification, resource shrinking).
+\item Final testing and bug fixes.
+\end{itemize}
+
+\subsection{User Training}
+
+Due to the application's intuitive design following standard Material Design patterns, minimal user training is required. The following guidance points were communicated to test users:
+
+\begin{enumerate}
+\item \textbf{Getting Started:} Launch the app, tap the floating action button on the dashboard to create a new folder or import a document.
+\item \textbf{Writing Notes:} Navigate into a folder and tap the add button to create a new note. Notes support Markdown formatting.
+\item \textbf{Importing Files:} Use the ``New Entry'' sheet to select and import files from device storage.
+\item \textbf{Viewing PDFs:} Tap any PDF document to view it directly within the app.
+\item \textbf{Repository:} Access the institutional repository from the dashboard to browse departments and courses.
+\end{enumerate}
+
+\subsection{System Maintenance}
+
+System maintenance for Notelook is straightforward due to its offline architecture:
+
+\begin{itemize}
+\item \textbf{Database Maintenance:} Isar handles internal optimization automatically. No manual database maintenance is required.
+\item \textbf{Storage Management:} Users can delete imported documents and notes to free device storage. The application's private directory is automatically cleaned when the app is uninstalled.
+\item \textbf{Application Updates:} Updates are distributed via the Google Play Store or direct APK installation. Database migrations are handled through Isar's schema migration system.
+\item \textbf{Bug Fixes:} Issues are tracked via Git and resolved through standard Flutter development workflows.
+\end{itemize}
+
+\section{Implementation Results}
+
+The implementation was completed successfully with all planned features functional:
+
+\begin{itemize}
+\item All 7 routes defined in the application architecture are implemented and navigable.
+\item All 5 Isar collections (Folder, Note, Department, Course, CourseDocument) are operational.
+\item PDF rendering works reliably for standard academic documents.
+\item External file handling correctly delegates to appropriate Android applications.
+\item The fallback mechanism for missing applications works as designed.
+\item The release APK size (per-ABI) is optimized and suitable for distribution.
+\item The application starts and operates without any network permissions or internet access.
+\end{itemize}
